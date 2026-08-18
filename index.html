@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asylmura — НҮҮДЭЛЧИН 2026</title>
+<style>
+:root{
+  --ink:#202522; --muted:#6d746f; --paper:#f6f4ef; --card:#fff;
+  --line:#e4e1d9; --accent:#8b6a43; --accent2:#33473b;
+  --shadow:0 18px 50px rgba(30,34,30,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif}
+.page{width:min(1180px,calc(100% - 40px));margin:28px auto 60px}
+.shell{background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);overflow:hidden}
+header{padding:28px 34px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;align-items:center}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:48px;height:48px;border:1px solid var(--line);border-radius:15px;display:grid;place-items:center;font-weight:800;color:var(--accent2);letter-spacing:.04em}
+.brand strong{display:block;font-size:20px}
+.brand span{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:4px;background:#faf9f6}
+.lang button{border:0;background:transparent;padding:8px 13px;border-radius:999px;cursor:pointer;font-weight:700}
+.lang button.active{background:var(--accent2);color:#fff}
+.hero{padding:64px 58px 52px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.eyebrow{color:var(--accent);font-size:13px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.section-titlebar{background:var(--accent2);color:#f7f5ef;border-radius:16px;padding:15px 20px;margin-bottom:24px;display:flex;align-items:center;gap:14px}
+.section-titlebar .eyebrow{color:#e8dfd1;margin:0}
+.section-titlebar h2{font-family:Georgia,serif;font-size:25px;font-weight:500;margin:0;color:#f7f5ef}
+.section-band-a{background:#fff}
+.section-band-b{background:#faf9f4}
+
+h1{font-family:Georgia,serif;font-size:clamp(42px,5vw,72px);line-height:.98;margin:12px 0 18px;font-weight:500}
+.lead{font-size:18px;line-height:1.65;color:var(--muted);max-width:650px}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px}
+.action{border:1px solid var(--line);background:#fff;border-radius:16px;padding:17px 18px;text-align:left;cursor:pointer;font-weight:800;font-size:15px}
+.action.primary{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.action small{display:block;font-weight:500;color:inherit;opacity:.72;margin-top:5px}
+.visual{min-height:360px;border-radius:24px;background:linear-gradient(145deg,#ece7dc,#d9d1c0);display:flex;align-items:center;justify-content:center;text-align:center;padding:30px}
+.visual-inner{border:1px dashed rgba(51,71,59,.35);border-radius:20px;padding:50px 28px;width:100%;color:var(--accent2)}
+.visual-inner b{font-family:Georgia,serif;font-size:34px;font-weight:500}
+section{padding:42px 58px;border-top:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:22px}
+h2{font-family:Georgia,serif;font-size:34px;font-weight:500;margin:0}
+.muted{color:var(--muted)}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.product{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff}
+.product-photo{height:170px;background:#eee9df;display:grid;place-items:center;color:#857a69;font-size:13px}
+.product-body{padding:17px}
+.product-body strong{display:block;font-size:16px;margin-bottom:6px}
+.product-body span{color:var(--muted);font-size:13px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.info-box{background:#faf9f6;border:1px solid var(--line);border-radius:20px;padding:24px;line-height:1.7}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.contact{border:1px solid var(--line);border-radius:18px;padding:20px}
+.contact strong{display:inline-block;margin:0 8px 0 0;font-size:13px}.contact-compact{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}.contact-compact strong:not(:first-child){margin-left:10px}
+.contact a{color:var(--accent2);text-decoration:none;font-weight:700}
+.form{max-width:720px}
+.choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+.choice{border:1px solid var(--line);background:#fff;padding:15px;border-radius:14px;text-align:left;cursor:pointer}
+.choice.selected{border-color:var(--accent2);background:#eef2ed}
+label{display:block;font-weight:800;font-size:14px;margin:14px 0 7px}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:13px;padding:14px;font:inherit;background:#fff}
+textarea{min-height:100px;resize:vertical}
+.submit{margin-top:16px;background:var(--accent2);color:#fff;border:0;border-radius:14px;padding:15px 20px;font-weight:800;cursor:pointer}
+.notice{margin-top:16px;padding:13px 15px;border-radius:13px;background:#f2efe7;color:#5d5549;font-size:13px}
+footer{padding:28px 58px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+@media(max-width:800px){
+ .page{width:min(100% - 18px,680px);margin:9px auto 25px}
+ header{padding:18px 20px}
+ .hero{grid-template-columns:1fr;padding:40px 24px 30px;gap:28px}
+ section{padding:32px 24px}
+ .products,.contact-grid,.about{grid-template-columns:1fr}
+ .actions,.choice-grid{grid-template-columns:1fr}
+ .visual{min-height:240px}
+ footer{padding:24px;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="shell">
+<header>
+  <div class="brand">
+    <div class="mark">A</div>
+    <div><strong>Asylmura</strong><span>Асылмура ХХК</span></div>
+  </div>
+  <div class="lang">
+    <button id="mnBtn" class="active">MN</button>
+    <button id="enBtn">EN</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow" data-mn="НҮҮДЭЛЧИН 2026" data-en="NÜÜDELCHIN 2026">НҮҮДЭЛЧИН 2026</div>
+    <h1 data-mn="Өвийг өнөөдөрт." data-en="Heritage for today.">Өвийг өнөөдөрт.</h1>
+    <p class="lead" data-mn="Асылмура нь Монголын уламжлалт гар урлалын өвийг орчин үеийн хэрэглээнд хүргэхийг зорьдог." data-en="Asylmura brings Mongolian traditional craft heritage into contemporary everyday use.">Асылмура нь Монголын уламжлалт гар урлалын өвийг орчин үеийн хэрэглээнд хүргэхийг зорьдог.</p>
+    <div class="actions">
+      <button class="action primary" onclick="go('products')" data-mn="Бүтээгдэхүүнүүд" data-en="Products">Бүтээгдэхүүнүүд<small>Бүтээлүүдтэй танилцах</small></button>
+      <button class="action" onclick="go('story')" data-mn="Бидний тухай" data-en="Our story">Бидний тухай<small>Өв, түүх, зорилго</small></button>
+      <button class="action" onclick="go('keep')" data-mn="QR-аа хадгалах" data-en="Keep this QR">QR-аа хадгалах<small>Дараа дэлгэрэнгүй үзээрэй</small></button>
+      <button class="action" onclick="go('contact')" data-mn="Холбоо барих" data-en="Contact">Холбоо барих<small>Утас, имэйл, Facebook</small></button>
+    </div>
+    <div class="notice" id="networkNotice"></div>
+  </div>
+  <div class="visual"><div class="visual-inner"><b>ASYLMURA</b><br><span data-mn="НҮҮДЭЛЧИН 2026<br>AS YLMURA" data-en="NÜÜDELCHIN 2026<br>ASYLMURA">НҮҮДЭЛЧИН 2026<br>AS YLMURA</span></div></div>
+</section>
+
+<section id="products" class="section-band-b">
+  <div class="section-titlebar">
+    <div class="eyebrow" data-mn="БҮТЭЭГДЭХҮҮН" data-en="PRODUCTS">БҮТЭЭГДЭХҮҮН</div>
+    <h2 data-mn="Онцлох бүтээлүүд" data-en="Selected collections">Онцлох бүтээлүүд</h2>
+  </div>
+
+  <div class="products">
+    <article class="product">
+      <div class="product-photo">ASYLMURA<br>COLLECTION 01</div>
+      <div class="product-body">
+        <strong>Хатгамалтай цүнх ба түрийвч</strong>
+        <span data-mn="Гар хатгамалтай сонгомол цүнх, түрийвч"
+              data-en="Selected embroidered bags and purses">Гар хатгамалтай сонгомол цүнх, түрийвч</span>
+        <button class="action primary" style="margin-top:14px;width:100%" onclick="go('collection-bags')"
+                data-mn="Цуглуулгыг үзэх" data-en="View collection">Цуглуулгыг үзэх</button>
+      </div>
+    </article>
+
+    <article class="product">
+      <div class="product-photo">ASYLMURA<br>COLLECTION 02</div>
+      <div class="product-body">
+        <strong>Ханын чимэглэл ба бэлэгний жааз</strong>
+        <span data-mn="Гар хатгамалтай ханын болон бэлгийн бүтээлүүд"
+              data-en="Embroidered wall and gift pieces">Гар хатгамалтай ханын болон бэлгийн бүтээлүүд</span>
+        <button class="action primary" style="margin-top:14px;width:100%" onclick="go('collection-frames')"
+                data-mn="Цуглуулгыг үзэх" data-en="View collection">Цуглуулгыг үзэх</button>
+      </div>
+    </article>
+
+    <article class="product">
+      <div class="product-photo">ASYLMURA<br>COLLECTION 03</div>
+      <div class="product-body">
+        <strong>Орны бүтээлэг ба сүйт бүсгүйн инж</strong>
+        <span data-mn="Гэр ахуйн болон сүйт бүсгүйн онцгой иж бүрдэл"
+              data-en="Home and bridal trousseau collections">Гэр ахуйн болон сүйт бүсгүйн онцгой иж бүрдэл</span>
+        <button class="action primary" style="margin-top:14px;width:100%" onclick="go('collection-bridal')"
+                data-mn="Цуглуулгыг үзэх" data-en="View collection">Цуглуулгыг үзэх</button>
+      </div>
+    </article>
+  </div>
+
+  <div id="collection-bags" class="info-box" style="margin-top:20px">
+    <strong data-mn="Хатгамалтай цүнх ба түрийвч" data-en="Embroidered bags and purses">Хатгамалтай цүнх ба түрийвч</strong>
+    <p class="muted" data-mn="Шилдэг бүтээгдэхүүний эх зургууд энд орно."
+       data-en="The original photos of 5–7 selected products from Facebook will go here.">Шилдэг бүтээгдэхүүний эх зургууд энд орно.</p>
+  </div>
+  <div id="collection-frames" class="info-box" style="margin-top:12px">
+    <strong data-mn="Ханын чимэглэл ба бэлэгний жааз" data-en="Wall decor and gift frames">Ханын чимэглэл ба бэлэгний жааз</strong>
+    <p class="muted" data-mn="Шилдэг бүтээлүүдийн эх зургууд энд орно."
+       data-en="The original photos of 4–6 selected pieces from Facebook will go here.">Шилдэг бүтээлүүдийн эх зургууд энд орно.</p>
+  </div>
+  <div id="collection-bridal" class="info-box" style="margin-top:12px">
+    <strong data-mn="Орны бүтээлэг ба сүйт бүсгүйн инж" data-en="Bedspreads and bridal trousseau">Орны бүтээлэг ба сүйт бүсгүйн инж</strong>
+    <p class="muted" data-mn="Шилдэг иж бүрдлүүдийн эх зургууд энд орно."
+       data-en="The original photos of 3–5 selected sets from Facebook will go here.">Шилдэг иж бүрдлүүдийн эх зургууд энд орно.</p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about">
+    <div><div class="eyebrow" data-mn="АСЫЛМУРА" data-en="ASYLMURA">АСЫЛМУРА</div><h2 data-mn="Гар урлалын уламжлал, орчин үеийн хэрэглээ" data-en="Craft heritage, contemporary use">Гар урлалын уламжлал, орчин үеийн хэрэглээ</h2></div>
+    <div class="info-box" data-mn="Асылмура ХХК нь хатгамал, гар урлалын чиглэлээр үйл ажиллагаа явуулдаг Монгол компани. Энэхүү танилцуулгын хуудсыг НҮҮДЭЛЧИН 2026 фестивалийн үеэр зочдод брэнд болон бүтээгдэхүүнээ хурдан танилцуулах зорилгоор боловсруулж байна." data-en="Asylmura LLC is a Mongolian company working in embroidery and handicrafts. This page is being developed as a fast, elegant introduction to the brand and its products during NÜÜDELCHIN 2026.">Асылмура ХХК нь хатгамал, гар урлалын чиглэлээр үйл ажиллагаа явуулдаг Монгол компани. Энэхүү танилцуулгын хуудсыг НҮҮДЭЛЧИН 2026 фестивалийн үеэр зочдод брэнд болон бүтээгдэхүүнээ хурдан танилцуулах зорилгоор боловсруулж байна.</div>
+  </div>
+</section>
+
+<section id="keep" class="section-band-b">
+  <div class="about">
+    <div>
+      <div class="section-titlebar" style="grid-column:1/-1">
+        <div class="eyebrow" data-mn="ДАРАА ҮЗЭЭРЭЙ" data-en="COME BACK LATER">ДАРАА ҮЗЭЭРЭЙ</div>
+        <h2 data-mn="QR кодоо хадгалаарай" data-en="Keep the QR code">QR кодоо хадгалаарай</h2>
+      </div>
+      <p class="lead" data-mn="Фестивалийн үеэр завгүй байсан ч QR кодын зургаа хадгалаад дараа нь Asylmura-ийн бүтээгдэхүүн, мэдээллийг дэлгэрэнгүй үзэх боломжтой."
+         data-en="If you are busy at the festival, save a photo of the QR code and explore Asylmura's products and information later.">
+         Фестивалийн үеэр завгүй байсан ч QR кодын зургаа хадгалаад дараа нь Asylmura-ийн бүтээгдэхүүн, мэдээллийг дэлгэрэнгүй үзэх боломжтой.
+      </p>
+    </div>
+    <div class="info-box">
+      <strong data-mn="Танд хэрэгтэй бол" data-en="When you are ready">Танд хэрэгтэй бол</strong>
+      <p data-mn="Бүтээгдэхүүн сонгох, үнэ асуух, захиалга болон хамтын ажиллагааны талаар бидэнтэй шууд холбогдоорой."
+         data-en="When you are ready, contact us about products, prices, orders or partnership.">
+         Бүтээгдэхүүн сонгох, үнэ асуух, захиалга болон хамтын ажиллагааны талаар бидэнтэй шууд холбогдоорой.
+      </p>
+      <button class="action primary" onclick="go('contact')" data-mn="Холбоо барих" data-en="Contact Asylmura">Холбоо барих</button>
+    </div>
+  </div>
+</section>
+
+<section id="story" class="section-band-a">
+  <div class="section-titlebar" style="grid-column:1/-1">
+    <div class="eyebrow" data-mn="АСЫЛМУРАГИЙН ӨВ" data-en="THE ASYLMURA STORY">АСЫЛМУРАГИЙН ӨВ</div>
+    <h2 data-mn="Нүүдлийн дурсамжийг өнөөдөрт" data-en="Nomadic memory, carried into today">Нүүдлийн дурсамжийг өнөөдөрт</h2>
+  </div>
+  <div>
+    <div>
+      <p class="lead" data-mn="Уламжлалт гар хатгамлын өвийг орчин үеийн хэрэглээнд хүргэх нь бидний гол зорилго." data-en="Our work brings the heritage of traditional hand embroidery into contemporary everyday use.">Уламжлалт гар хатгамлын өвийг орчин үеийн хэрэглээнд хүргэх нь бидний гол зорилго.</p>
+    </div>
+    <div class="info-box">
+      <p data-mn="Асылмура ХХК 2007 оны 11-р сард байгуулагдаж, 2008 оны 6-р сараас үйл ажиллагаагаа эхлүүлсэн. Бид уламжлалт гар хатгамлын мэдлэг, хээ угалзыг хамгаалж, бүтээгдэхүүнээр дамжуулан хэрэглэгчдэд хүргэхийг зорьдог."
+             data-en="Asylmura LLC was founded in November 2007 and began operations in June 2008. The company seeks to protect traditional hand-embroidery knowledge and patterns and bring that heritage to customers through its products.">
+        Асылмура ХХК 2007 оны 11-р сард байгуулагдаж, 2008 оны 6-р сараас үйл ажиллагаагаа эхлүүлсэн. Бид уламжлалт гар хатгамлын мэдлэг, хээ угалзыг хамгаалж, бүтээгдэхүүнээр дамжуулан хэрэглэгчдэд хүргэхийг зорьдог.
+      </p>
+      <p data-mn="Бид өөрсдийн үндэсний соёлоо хайрлаж, бусдаас ялгарах өв соёлоо мэдэрч, нүүдэлчдийн соёлын суурьтай бүтээгдэхүүнээрээ дамжуулан энэ өвийг хойч үедээ үлдээхийг хүсдэг."
+             data-en="We value our national culture and distinctive heritage, and aim to carry this nomadic cultural background forward through our products.">
+        Бид өөрсдийн үндэсний соёлоо хайрлаж, бусдаас ялгарах өв соёлоо мэдэрч, нүүдэлчдийн соёлын суурьтай бүтээгдэхүүнээрээ дамжуулан энэ өвийг хойч үедээ үлдээхийг хүсдэг.
+      </p>
+      <p data-mn="Мөн гар урлалын уламжлалт ур чадварыг хадгалан хөгжүүлэхийн зэрэгцээ орон нутгийн эмэгтэйчүүдэд ажлын байр, хөдөлмөр эрхлэх боломж бий болгохыг эрхэмлэдэг."
+             data-en="Alongside preserving and developing traditional craft skills, the company values creating employment opportunities for local women.">
+        Мөн гар урлалын уламжлалт ур чадварыг хадгалан хөгжүүлэхийн зэрэгцээ орон нутгийн эмэгтэйчүүдэд ажлын байр, хөдөлмөр эрхлэх боломж бий болгохыг эрхэмлэдэг.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="section-band-b">
+  <div style="text-align:center;max-width:720px;margin:0 auto">
+    <div class="eyebrow" data-mn="ХОЛБОГДООРОЙ" data-en="STAY IN TOUCH">ХОЛБОГДООРОЙ</div>
+    <h2 data-mn="Таалагдсан бүтээлээ дараа нь асуугаарай" data-en="Ask us about a piece you like">Таалагдсан бүтээлээ дараа нь асуугаарай</h2>
+    <p class="muted" data-mn="Фестивалийн үеэр завгүй байсан бол QR кодоо хадгалаад дараа нь бидэнтэй утас, имэйл эсвэл Facebook-оор холбогдоорой."
+       data-en="If you are busy during the festival, keep the QR code and contact us later by phone, email or Facebook.">
+       Фестивалийн үеэр завгүй байсан бол QR кодоо хадгалаад дараа нь бидэнтэй утас, имэйл эсвэл Facebook-оор холбогдоорой.
+    </p>
+  </div>
+</section>
+
+<section id="contact" class="section-band-a">
+  <div class="section-titlebar">
+    <div class="eyebrow" data-mn="ХОЛБОО БАРИХ" data-en="CONTACT">ХОЛБОО БАРИХ</div>
+    <h2 data-mn="Asylmura-тай холбогдох" data-en="Contact Asylmura">Asylmura-тай холбогдох</h2>
+  </div>
+  <div class="contact contact-compact" style="justify-content:center;text-align:center;flex-direction:column;gap:10px">
+    <div>📞 <a href="tel:+97688026686">88026686</a> · <a href="tel:+97699247354">99247354</a></div>
+    <div>✉️ <a href="mailto:asylmurag@gmail.com">asylmurag@gmail.com</a> · <a href="mailto:asylmura@yahoo.com">asylmura@yahoo.com</a></div>
+    <div>ⓕ <a href="https://www.facebook.com/profile.php?id=100076219691285" target="_blank" rel="noopener">Asylmura үндэстний брэнд дэлгүүр</a></div>
+  </div>
+</section>
+</main>
+
+<footer><span>© Asylmura ХХК</span><span data-mn="НҮҮДЭЛЧИН 2026 — НҮҮДЭЛЧИН 2026 — Asylmura" data-en="NÜÜDELCHIN 2026 — НҮҮДЭЛЧИН 2026 — Asylmura">НҮҮДЭЛЧИН 2026 — НҮҮДЭЛЧИН 2026 — Asylmura</span></footer>
+</div>
+</div>
+
+<script>
+let lang='mn', selected='';
+const $=id=>document.getElementById(id);
+function go(id){$(id).scrollIntoView({behavior:'smooth',block:'start'})}
+function applyLang(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-mn]').forEach(el=>el.textContent=el.dataset[lang]);
+ $('mnBtn').classList.toggle('active',lang==='mn'); $('enBtn').classList.toggle('active',lang==='en');
+}
+$('mnBtn').onclick=()=>{lang='mn';applyLang()};
+$('enBtn').onclick=()=>{lang='en';applyLang()};
+document.querySelectorAll('.choice').forEach(btn=>btn.onclick=()=>{
+ document.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected'));
+ btn.classList.add('selected'); selected=btn.dataset.choice;
+});
+$('saveLead').onclick=()=>{
+ const lead={name:$('name').value.trim(),phone:$('phone').value.trim(),message:$('message').value.trim(),interest:selected,time:new Date().toISOString()};
+ if(!lead.name && !lead.phone){ $('savedNotice').classList.remove('hidden'); $('savedNotice').textContent=lang==='mn'?'Нэр эсвэл утасны мэдээлэл оруулна уу.':'Please enter a name or phone number.'; return; }
+ const list=JSON.parse(localStorage.getItem('asylmura_leads')||'[]'); list.push(lead); localStorage.setItem('asylmura_leads',JSON.stringify(list));
+ $('savedNotice').classList.remove('hidden'); $('savedNotice').textContent=lang==='mn'?'Мэдээлэл энэ төхөөрөмж дээр хадгалагдлаа. Интернет шаардлагагүй.':'Saved on this device. No internet connection is required.';
+};
+function network(){
+ const online=navigator.onLine;
+ $('networkNotice').textContent=online
+ ? (lang==='mn'?'● Интернет холболт боломжтой.':'● Internet connection available.')
+ : (lang==='mn'?'● Оффлайн горим: мэдээлэл төхөөрөмж дээр хадгалагдана.':'● Offline mode: information is saved on this device.');
+}
+window.addEventListener('online',network); window.addEventListener('offline',network);
+applyLang(); network();
+</script>
+</body>
+</html>
